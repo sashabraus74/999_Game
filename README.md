@@ -1,3 +1,5 @@
+<p align="center"><a href="https://discord.gg/EPzZdRGkK4"><img src="https://img.shields.io/badge/Join_our_Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join our Discord"></a></p>
+
 <h1 align="center">The Agent</h1>
 
 <p align="center">Write a letter that describes your power. Then fight with it.</p>
