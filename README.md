@@ -74,7 +74,7 @@ You are among the very first people to play it. When the game gets stuck, the pr
 
 ## Install by hand
 
-This repository is private. Sign in to GitHub with the account that was invited, otherwise GitHub shows a 404 page.
+No GitHub account is needed.
 
 1. Download [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip) (78 MB). You can also open [the file on the `main` branch](https://github.com/sashabraus74/999_Game/blob/main/TheAgent-Demo.zip) and click **Download raw file**.
 2. Extract the whole archive into a folder (165 MB once extracted). The game does not start from inside the archive.
@@ -82,7 +82,7 @@ This repository is private. Sign in to GitHub with the account that was invited,
 
 Keep `TheAgent-Demo.exe` and `TheAgent-Demo.pck` side by side in the same folder.
 
-If Windows shows a warning, stop and tell the person who invited you before going further.
+If Windows shows a warning, stop and tell the person who gave you the link before going further.
 
 ## Install with an AI agent
 
@@ -94,7 +94,7 @@ Claude Code, Codex or another agent that can run PowerShell on your PC can insta
 Install the Windows demo of The Agent on this PC.
 Read README.md in https://github.com/sashabraus74/999_Game (branch main), section "Install with an AI agent".
 Follow its steps and its rules exactly.
-The repository is private. If you cannot open the page, ask me to paste that section here.
+If you cannot open the page, ask me to paste that section here.
 ```
 
 ### Steps for the agent
@@ -147,7 +147,7 @@ These commands work in Windows PowerShell 5.1. Copy them as they are.
 - Do not use or ask for administrator rights.
 - Never turn off Microsoft Defender or SmartScreen, and never add an exclusion. If Windows shows a warning, stop and show it to the person.
 - If a step fails, stop and show the message. Do not work around it, and do not delete or overwrite anything.
-- If Git asks for a sign-in, the person does it. A sign-in window may be waiting behind the others. Never ask for a password or a token, and never type one.
+- The repository is public: Git needs no sign-in. If it asks for one, stop and tell the person. Never ask for a password or a token, and never type one.
 - Do not write the letters, do not suggest any wording, and do not answer the questionnaire. This test is about how people write on their own.
 - Send nothing to anyone, including the answers file and the logs.
 - At the end, tell the person where the game is installed, and that the `download` folder next to it is no longer needed.
@@ -174,7 +174,7 @@ These commands work in Windows PowerShell 5.1. Copy them as they are.
 
 </details>
 
-**Install with an agent:** git, Windows PowerShell 5.1 or later, an invited GitHub account. Nothing else.
+**Install with an agent:** git, Windows PowerShell 5.1 or later. Nothing else, not even a GitHub account.
 
 **Build from source:** Godot 4.5.1 standard. The sources are not in this branch.
 
@@ -210,7 +210,7 @@ Nothing is sent automatically. You send one file yourself.
 
 1. When you are done, choose **Quit the demo** in the menu between fights, then answer the questionnaire.
 2. On the last screen, click **Show the file with my answers**. The folder opens on `demo-reponses.json`.
-3. Send that file to the person who invited you.
+3. Send that file to the person who gave you the link.
 
 **If you left before the end**, your letters are still in the file, from the first one you sealed. Paste this into the Windows Explorer address bar:
 
@@ -236,16 +236,9 @@ Nothing is sent automatically. You send one file yourself.
 ## Troubleshooting
 
 <details>
-<summary><b>GitHub shows a 404 page</b></summary>
-
-The repository is private. Sign in with the GitHub account that was invited, and accept the invitation if you have not done it yet. Then open the link again.
-
-</details>
-
-<details>
 <summary><b>Windows shows a warning</b></summary>
 
-Stop there and send a screenshot of the warning to the person who invited you. Do not turn off any Windows protection.
+Stop there and send a screenshot of the warning to the person who gave you the link. Do not turn off any Windows protection.
 
 </details>
 
@@ -254,7 +247,7 @@ Stop there and send a screenshot of the warning to the person who invited you. D
 
 1. Check that you extracted the whole archive. The game does not start from inside it.
 2. Check that `TheAgent-Demo.exe` and `TheAgent-Demo.pck` are in the same folder, with their original names.
-3. If it still does not start, tell the person who invited you, and add `logs\godot.log` if it exists. See [Send your feedback](#send-your-feedback).
+3. If it still does not start, tell the person who gave you the link, and add `logs\godot.log` if it exists. See [Send your feedback](#send-your-feedback).
 
 </details>
 
@@ -278,9 +271,9 @@ That key is already used in combat. Press another one.
 | Message | What to do |
 |---|---|
 | `Git not found` | Use [Install by hand](#install-by-hand). |
-| `Repository not found`, or a sign-in error | Sign in to Git yourself with the GitHub account that was invited, then run the block again. |
+| `The download failed` | Check your internet connection, then run the block again. |
 | `Already there` | Nothing was changed. Look at the `TheAgent` folder in your user folder: the demo may already be installed. |
-| `Wrong checksum` | Do not open the archive. Tell the person who invited you. |
+| `Wrong checksum` | Do not open the archive. Tell the person who gave you the link. |
 
 </details>
 

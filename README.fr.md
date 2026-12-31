@@ -74,7 +74,7 @@ Tu es parmi les toutes premières personnes à y jouer. Quand le jeu bloque, c'e
 
 ## Installer à la main
 
-Ce dépôt est privé. Connecte-toi à GitHub avec le compte invité, sinon GitHub affiche une page 404.
+Aucun compte GitHub n'est nécessaire.
 
 1. Télécharge [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip) (78 Mo). Tu peux aussi ouvrir [le fichier sur la branche `main`](https://github.com/sashabraus74/999_Game/blob/main/TheAgent-Demo.zip) et cliquer sur **Download raw file**.
 2. Décompresse toute l'archive dans un dossier (165 Mo une fois décompressée). Lancé depuis l'archive, le jeu ne démarre pas.
@@ -94,7 +94,7 @@ Claude Code, Codex ou un autre agent capable de lancer PowerShell sur ton PC peu
 Installe la démo Windows de The Agent sur ce PC.
 Lis README.fr.md dans https://github.com/sashabraus74/999_Game (branche main), section « Installer avec un agent IA ».
 Suis exactement ses étapes et ses règles.
-Le dépôt est privé. Si tu ne peux pas ouvrir la page, demande-moi de coller cette section ici.
+Si tu ne peux pas ouvrir la page, demande-moi de coller cette section ici.
 ```
 
 ### Étapes pour l'agent
@@ -147,7 +147,7 @@ Ces commandes fonctionnent dans Windows PowerShell 5.1. Copie-les telles quelles
 - N'utilise pas et ne demande pas les droits administrateur.
 - Ne désactive jamais Microsoft Defender ni SmartScreen, et n'ajoute jamais d'exclusion. Si Windows affiche un avertissement, arrête-toi et montre-le à la personne.
 - Si une étape échoue, arrête-toi et montre le message. Ne contourne rien, ne supprime rien, n'écrase rien.
-- Si Git demande une connexion, c'est la personne qui la fait. Une fenêtre de connexion attend peut-être derrière les autres. Ne demande jamais de mot de passe ni de jeton, et n'en saisis jamais.
+- Le dépôt est public : Git n'a besoin d'aucune connexion. S'il en demande une, arrête-toi et préviens la personne. Ne demande jamais de mot de passe ni de jeton, et n'en saisis jamais.
 - N'écris pas les lettres, ne propose aucune formulation et ne réponds pas au questionnaire. Ce test sert à voir comment les gens écrivent d'eux-mêmes.
 - N'envoie rien à personne, ni le fichier de réponses, ni les journaux.
 - À la fin, dis à la personne où le jeu est installé, et que le dossier `download` placé à côté ne sert plus.
@@ -174,7 +174,7 @@ Ces commandes fonctionnent dans Windows PowerShell 5.1. Copie-les telles quelles
 
 </details>
 
-**Installer avec un agent :** git, Windows PowerShell 5.1 ou plus, un compte GitHub invité. Rien d'autre.
+**Installer avec un agent :** git, Windows PowerShell 5.1 ou plus. Rien d'autre, pas même un compte GitHub.
 
 **Construire depuis les sources :** Godot 4.5.1 standard. Les sources ne sont pas dans cette branche.
 
@@ -236,13 +236,6 @@ Rien n'est envoyé automatiquement. Tu envoies toi-même un seul fichier.
 ## Dépannage
 
 <details>
-<summary><b>GitHub affiche une page 404</b></summary>
-
-Le dépôt est privé. Connecte-toi avec le compte GitHub invité, et accepte l'invitation si ce n'est pas encore fait. Puis ouvre à nouveau le lien.
-
-</details>
-
-<details>
 <summary><b>Windows affiche un avertissement</b></summary>
 
 Arrête-toi là et envoie une capture de l'avertissement à la personne qui t'a donné le lien. Ne désactive aucune protection de Windows.
@@ -278,7 +271,7 @@ Cette touche sert déjà au combat. Appuie sur une autre.
 | Message | Quoi faire |
 |---|---|
 | `Git not found` | Passe par [Installer à la main](#installer-à-la-main). |
-| `Repository not found`, ou une erreur de connexion | Connecte-toi toi-même à Git avec le compte GitHub invité, puis relance le bloc. |
+| `The download failed` | Vérifie ta connexion Internet, puis relance le bloc. |
 | `Already there` | Rien n'a changé. Regarde le dossier `TheAgent` dans ton dossier utilisateur : la démo est peut-être déjà installée. |
 | `Wrong checksum` | N'ouvre pas l'archive. Préviens la personne qui t'a donné le lien. |
 
