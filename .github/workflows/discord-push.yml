@@ -1,0 +1,36 @@
+name: Notify Discord of pushes to main
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send Discord notification
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if (!$env:DISCORD_WEBHOOK_URL) {
+              throw 'Set the DISCORD_WEBHOOK_URL repository secret to enable notifications.'
+          }
+
+          $commitUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+          $payload = @{
+              content = "Push to ``main`` by **$env:GITHUB_ACTOR**.`n<$commitUrl>"
+              allowed_mentions = @{ parse = @() }
+          } | ConvertTo-Json -Compress
+
+          try {
+              Invoke-RestMethod -Uri "$($env:DISCORD_WEBHOOK_URL)?wait=true" -Method Post `
+                  -ContentType 'application/json; charset=utf-8' -Body $payload `
+                  -TimeoutSec 20 -ErrorAction Stop | Out-Null
+          } catch {
+              throw 'Discord did not confirm delivery. Check the webhook and its channel.'
+          }
