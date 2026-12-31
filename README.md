@@ -16,7 +16,7 @@
 <p align="center"><img src="images/hero.jpg" width="100%" alt="A character with long braids walks along a wooden pier towards a man facing a turquoise sea"></p>
 
 <p align="center">
-  <a href="https://github.com/sashabraus74/999_Game/raw/demo/TheAgent-Demo.zip"><b>Download the demo (78 MB)</b></a><br>
+  <a href="https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip"><b>Download the demo (78 MB)</b></a><br>
   <a href="#install-by-hand">Install by hand</a> ·
   <a href="#install-with-an-ai-agent">Install with an AI agent</a> ·
   <a href="#dependencies">Dependencies</a> ·
@@ -27,12 +27,13 @@
 
 ## What you do in the demo
 
-1. You write a letter that describes the power you want, in English or in French, in your own words.
-2. You fight with the power you get.
-3. You change your letter, or write a new one, and fight again as often as you like.
-4. You answer a short questionnaire.
+1. You meet Master Naruse, who teaches you what aura is and how the letter ritual works. Skip his lines at your own pace.
+2. You write a letter that describes the power you want, in English or in French, in your own words.
+3. You fight with the power you get.
+4. You change your letter, or write a new one, and fight again as often as you like.
+5. You answer a short questionnaire.
 
-Allow about 30 minutes. Play with the sound on. You can stop whenever you like: your letters are kept from the first one.
+Allow about 40 minutes. Play with the sound on. You can stop whenever you like: your letters are kept from the first one.
 
 You are among the very first people to play it. When the game gets stuck, the problem is the game, not you.
 
@@ -75,7 +76,7 @@ You are among the very first people to play it. When the game gets stuck, the pr
 
 This repository is private. Sign in to GitHub with the account that was invited, otherwise GitHub shows a 404 page.
 
-1. Download [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/demo/TheAgent-Demo.zip) (78 MB). You can also open [the file on the `demo` branch](https://github.com/sashabraus74/999_Game/blob/demo/TheAgent-Demo.zip) and click **Download raw file**.
+1. Download [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip) (78 MB). You can also open [the file on the `main` branch](https://github.com/sashabraus74/999_Game/blob/main/TheAgent-Demo.zip) and click **Download raw file**.
 2. Extract the whole archive into a folder (165 MB once extracted). The game does not start from inside the archive.
 3. Double-click `TheAgent-Demo\TheAgent-Demo.exe`.
 
@@ -91,7 +92,7 @@ Claude Code, Codex or another agent that can run PowerShell on your PC can insta
 
 ```text
 Install the Windows demo of The Agent on this PC.
-Read README.md in https://github.com/sashabraus74/999_Game (branch demo), section "Install with an AI agent".
+Read README.md in https://github.com/sashabraus74/999_Game (branch main), section "Install with an AI agent".
 Follow its steps and its rules exactly.
 The repository is private. If you cannot open the page, ask me to paste that section here.
 ```
@@ -100,7 +101,7 @@ The repository is private. If you cannot open the page, ask me to paste that sec
 
 These commands work in Windows PowerShell 5.1. Copy them as they are.
 
-**1. Install.** This block checks that Git is there, downloads the `demo` branch into a new folder, compares the checksum of the archive, extracts it and checks the four files. It stops at the first problem and overwrites nothing. The download is 78 MB, so allow a long timeout.
+**1. Install.** This block checks that Git is there, downloads the `main` branch into a new folder, compares the checksum of the archive, extracts it and checks the four files. It stops at the first problem and overwrites nothing. The download is 78 MB, so allow a long timeout.
 
 ```powershell
 & {
@@ -112,12 +113,12 @@ These commands work in Windows PowerShell 5.1. Copy them as they are.
     $download = Join-Path $root 'download'
     $game = Join-Path $root 'TheAgent-Demo'
     if ((Test-Path -LiteralPath $download) -or (Test-Path -LiteralPath $game)) { throw "Already there: $root. Nothing was changed." }
-    git clone --depth 1 --single-branch --branch demo https://github.com/sashabraus74/999_Game.git $download
+    git clone --depth 1 --single-branch --branch main https://github.com/sashabraus74/999_Game.git $download
     if ($LASTEXITCODE -ne 0) { throw 'The download failed. Nothing was installed.' }
 
     # 3. Checksum
     $zip = Join-Path $download 'TheAgent-Demo.zip'
-    $expected = '76EA1F6A5D8A8AB47CEB609230840305971447C151D1E4EE4D8C7EB5BBD36002'
+    $expected = 'C47FEBB2DCE94D07108F57C8897E4A3E9E1D4F2DC1A823D75EE4E4217C747AFD'
     $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
     if ($actual -ne $expected) { throw "Wrong checksum: $actual. Stop here and do not open the archive." }
 

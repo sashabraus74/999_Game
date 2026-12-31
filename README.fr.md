@@ -16,7 +16,7 @@
 <p align="center"><img src="images/hero.jpg" width="100%" alt="Un personnage aux longues tresses avance sur un ponton en bois vers un homme face à une mer turquoise"></p>
 
 <p align="center">
-  <a href="https://github.com/sashabraus74/999_Game/raw/demo/TheAgent-Demo.zip"><b>Télécharger la démo (78 Mo)</b></a><br>
+  <a href="https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip"><b>Télécharger la démo (78 Mo)</b></a><br>
   <a href="#installer-à-la-main">Installer à la main</a> ·
   <a href="#installer-avec-un-agent-ia">Installer avec un agent IA</a> ·
   <a href="#dépendances">Dépendances</a> ·
@@ -27,12 +27,13 @@
 
 ## Ce que tu fais dans la démo
 
-1. Tu écris une lettre qui décrit le pouvoir que tu veux, en français ou en anglais, avec tes mots.
-2. Tu te bats avec le pouvoir obtenu.
-3. Tu modifies ta lettre, ou tu en écris une autre, et tu te bats à nouveau autant que tu veux.
-4. Tu réponds à un court questionnaire.
+1. Tu rencontres maître Naruse, qui t'apprend ce qu'est l'aura et comment se passe le rituel de la lettre. Tu passes ses répliques à ton rythme.
+2. Tu écris une lettre qui décrit le pouvoir que tu veux, en français ou en anglais, avec tes mots.
+3. Tu te bats avec le pouvoir obtenu.
+4. Tu modifies ta lettre, ou tu en écris une autre, et tu te bats à nouveau autant que tu veux.
+5. Tu réponds à un court questionnaire.
 
-Compte une trentaine de minutes. Joue avec le son. Tu peux arrêter quand tu veux : tes lettres sont gardées dès la première.
+Compte une quarantaine de minutes. Joue avec le son. Tu peux arrêter quand tu veux : tes lettres sont gardées dès la première.
 
 Tu es parmi les toutes premières personnes à y jouer. Quand le jeu bloque, c'est lui qui a un problème, pas toi.
 
@@ -75,7 +76,7 @@ Tu es parmi les toutes premières personnes à y jouer. Quand le jeu bloque, c'e
 
 Ce dépôt est privé. Connecte-toi à GitHub avec le compte invité, sinon GitHub affiche une page 404.
 
-1. Télécharge [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/demo/TheAgent-Demo.zip) (78 Mo). Tu peux aussi ouvrir [le fichier sur la branche `demo`](https://github.com/sashabraus74/999_Game/blob/demo/TheAgent-Demo.zip) et cliquer sur **Download raw file**.
+1. Télécharge [TheAgent-Demo.zip](https://github.com/sashabraus74/999_Game/raw/main/TheAgent-Demo.zip) (78 Mo). Tu peux aussi ouvrir [le fichier sur la branche `main`](https://github.com/sashabraus74/999_Game/blob/main/TheAgent-Demo.zip) et cliquer sur **Download raw file**.
 2. Décompresse toute l'archive dans un dossier (165 Mo une fois décompressée). Lancé depuis l'archive, le jeu ne démarre pas.
 3. Double-clique sur `TheAgent-Demo\TheAgent-Demo.exe`.
 
@@ -91,7 +92,7 @@ Claude Code, Codex ou un autre agent capable de lancer PowerShell sur ton PC peu
 
 ```text
 Installe la démo Windows de The Agent sur ce PC.
-Lis README.fr.md dans https://github.com/sashabraus74/999_Game (branche demo), section « Installer avec un agent IA ».
+Lis README.fr.md dans https://github.com/sashabraus74/999_Game (branche main), section « Installer avec un agent IA ».
 Suis exactement ses étapes et ses règles.
 Le dépôt est privé. Si tu ne peux pas ouvrir la page, demande-moi de coller cette section ici.
 ```
@@ -100,7 +101,7 @@ Le dépôt est privé. Si tu ne peux pas ouvrir la page, demande-moi de coller c
 
 Ces commandes fonctionnent dans Windows PowerShell 5.1. Copie-les telles quelles.
 
-**1. Installer.** Ce bloc vérifie que Git est là, télécharge la branche `demo` dans un dossier neuf, compare l'empreinte de l'archive, la décompresse et vérifie les quatre fichiers. Il s'arrête au premier problème et n'écrase rien. Le téléchargement pèse 78 Mo : prévois un délai d'exécution long.
+**1. Installer.** Ce bloc vérifie que Git est là, télécharge la branche `main` dans un dossier neuf, compare l'empreinte de l'archive, la décompresse et vérifie les quatre fichiers. Il s'arrête au premier problème et n'écrase rien. Le téléchargement pèse 78 Mo : prévois un délai d'exécution long.
 
 ```powershell
 & {
@@ -112,12 +113,12 @@ Ces commandes fonctionnent dans Windows PowerShell 5.1. Copie-les telles quelles
     $download = Join-Path $root 'download'
     $game = Join-Path $root 'TheAgent-Demo'
     if ((Test-Path -LiteralPath $download) -or (Test-Path -LiteralPath $game)) { throw "Already there: $root. Nothing was changed." }
-    git clone --depth 1 --single-branch --branch demo https://github.com/sashabraus74/999_Game.git $download
+    git clone --depth 1 --single-branch --branch main https://github.com/sashabraus74/999_Game.git $download
     if ($LASTEXITCODE -ne 0) { throw 'The download failed. Nothing was installed.' }
 
     # 3. Checksum
     $zip = Join-Path $download 'TheAgent-Demo.zip'
-    $expected = '76EA1F6A5D8A8AB47CEB609230840305971447C151D1E4EE4D8C7EB5BBD36002'
+    $expected = 'C47FEBB2DCE94D07108F57C8897E4A3E9E1D4F2DC1A823D75EE4E4217C747AFD'
     $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
     if ($actual -ne $expected) { throw "Wrong checksum: $actual. Stop here and do not open the archive." }
 
