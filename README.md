@@ -118,7 +118,7 @@ These commands work in Windows PowerShell 5.1. Copy them as they are.
 
     # 3. Checksum
     $zip = Join-Path $download 'TheAgent-Demo.zip'
-    $expected = 'C47FEBB2DCE94D07108F57C8897E4A3E9E1D4F2DC1A823D75EE4E4217C747AFD'
+    $expected = '3CA9D44FC3382CFB9204C0B74D7028294C2EF5196B8069F491AEEB92B05A2333'
     $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
     if ($actual -ne $expected) { throw "Wrong checksum: $actual. Stop here and do not open the archive." }
 
@@ -202,7 +202,9 @@ Every key is shown on screen when you need it. These are the main ones.
 | Fight | <kbd>Esc</kbd> | Stop the fight |
 | Anywhere | <kbd>F11</kbd> | Leave or return to full screen |
 
-A gamepad is supported but has never been tried. Use the keyboard and mouse if you can.
+**Playing with a gamepad:** open **Settings** on the character screen, in the pause menu or between fights, and choose **Gamepad**. The buttons shown on screen then match an Xbox controller. Letters are still typed on the keyboard. If the gamepad disconnects while you play, the game pauses.
+
+The gamepad has only been tested in simulation, never with a real one. If you play with one, please tell us what works and what does not.
 
 ## Send your feedback
 
@@ -231,7 +233,7 @@ Nothing is sent automatically. You send one file yourself.
 - It can also read a letter wrongly. Read the power sheet before you fight, and tell us when it does not say what you wrote.
 - It may show your letter with what it understood in ink and the rest struck out. <kbd>Tab</kbd> takes that part, <kbd>Esc</kbd> keeps your letter.
 - It has been tested on one computer only: Windows 11, NVIDIA RTX 2000 Ada, 16 GB of memory. Yours may behave differently: please say so.
-- The gamepad has never been tried.
+- No real gamepad has been tried yet.
 
 ## Troubleshooting
 

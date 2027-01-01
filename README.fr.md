@@ -118,7 +118,7 @@ Ces commandes fonctionnent dans Windows PowerShell 5.1. Copie-les telles quelles
 
     # 3. Checksum
     $zip = Join-Path $download 'TheAgent-Demo.zip'
-    $expected = 'C47FEBB2DCE94D07108F57C8897E4A3E9E1D4F2DC1A823D75EE4E4217C747AFD'
+    $expected = '3CA9D44FC3382CFB9204C0B74D7028294C2EF5196B8069F491AEEB92B05A2333'
     $actual = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash
     if ($actual -ne $expected) { throw "Wrong checksum: $actual. Stop here and do not open the archive." }
 
@@ -202,7 +202,9 @@ Chaque touche s'affiche au moment utile. Voici les principales.
 | Combat | <kbd>Échap</kbd> | Arrêter le combat |
 | Partout | <kbd>F11</kbd> | Quitter ou retrouver le plein écran |
 
-La manette est prévue mais n'a jamais été essayée. Prends le clavier et la souris si tu peux.
+**Jouer à la manette :** ouvre **Réglages** sur l'écran du personnage, dans la pause ou entre deux combats, et choisis **Manette**. Les boutons affichés sont alors ceux d'une manette Xbox. Les lettres se tapent toujours au clavier. Si la manette se débranche pendant que tu joues, le jeu se met en pause.
+
+La manette n'a été essayée qu'en simulation, jamais en vrai. Si tu joues avec, dis-nous ce qui marche et ce qui ne marche pas.
 
 ## Envoyer tes retours
 
@@ -231,7 +233,7 @@ Rien n'est envoyé automatiquement. Tu envoies toi-même un seul fichier.
 - Elle peut aussi mal lire une lettre. Relis la fiche du pouvoir avant de combattre, et dis-nous quand elle ne dit pas ce que tu as écrit.
 - Elle peut montrer ta lettre avec, à l'encre, ce qu'elle a compris et, barré, le reste. <kbd>Tab</kbd> prend cette part, <kbd>Échap</kbd> garde ta lettre.
 - Elle a été essayée sur un seul ordinateur : Windows 11, NVIDIA RTX 2000 Ada, 16 Go de mémoire. Le tien peut réagir autrement : dis-le.
-- La manette n'a jamais été essayée.
+- Aucune vraie manette n'a encore été essayée.
 
 ## Dépannage
 
