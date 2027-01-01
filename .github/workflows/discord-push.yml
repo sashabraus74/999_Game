@@ -21,15 +21,36 @@ jobs:
               throw 'Set the DISCORD_WEBHOOK_URL repository secret to enable notifications.'
           }
 
-          $commitUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+          $event = Get-Content -Raw -Path $env:GITHUB_EVENT_PATH | ConvertFrom-Json
+          $commits = @($event.commits)
+          if ($commits.Count -eq 0 -and $event.head_commit) { $commits = @($event.head_commit) }
+
+          $maxShown = 10
+          $lines = foreach ($c in ($commits | Select-Object -First $maxShown)) {
+              $title = (($c.message -split "`r?`n")[0]).Trim()
+              if ($title.Length -gt 150) { $title = $title.Substring(0, 147) + '...' }
+              $title = $title -replace '([\\`*_~|>\[\]])', '\$1'
+              $short = $c.id.Substring(0, 7)
+              "- [``$short``](<$($c.url)>) $title"
+          }
+          if ($commits.Count -gt $maxShown) { $lines += "- ... et $($commits.Count - $maxShown) autre(s)" }
+
+          $n = $commits.Count
+          $label = if ($n -gt 1) { "$n commits" } else { '1 commit' }
+          $header = "**$env:GITHUB_ACTOR** a poussé $label sur ``main`` :"
+          $link = if ($event.compare -and $n -gt 1) { "<$($event.compare)>" } else { '' }
+          $content = (@($header) + $lines + @($link) | Where-Object { $_ }) -join "`n"
+          if ($content.Length -gt 1990) { $content = $content.Substring(0, 1987) + '...' }
+
           $payload = @{
-              content = "Push to ``main`` by **$env:GITHUB_ACTOR**.`n<$commitUrl>"
+              content = $content
               allowed_mentions = @{ parse = @() }
           } | ConvertTo-Json -Compress
 
           try {
               Invoke-RestMethod -Uri "$($env:DISCORD_WEBHOOK_URL)?wait=true" -Method Post `
-                  -ContentType 'application/json; charset=utf-8' -Body $payload `
+                  -ContentType 'application/json; charset=utf-8' `
+                  -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) `
                   -TimeoutSec 20 -ErrorAction Stop | Out-Null
           } catch {
               throw 'Discord did not confirm delivery. Check the webhook and its channel.'
